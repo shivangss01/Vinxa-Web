@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+.tls/
+.model-work/
+web/assets/models/

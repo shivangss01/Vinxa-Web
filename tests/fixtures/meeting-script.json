@@ -1,0 +1,14 @@
+{
+  "hi": [
+    { "speaker": "A", "text": "हमने तय किया कि डेमो सोमवार को होगा।" },
+    { "speaker": "B", "text": "प्रिया शुक्रवार तक ईमेल भेजेगी।" },
+    { "speaker": "A", "text": "हम वीडियो भी बना सकते हैं।" },
+    { "speaker": "B", "text": "रिपोर्ट तैयार करनी है।" }
+  ],
+  "en": [
+    { "speaker": "A", "text": "We decided to hold the demo on Monday." },
+    { "speaker": "B", "text": "Priya will send the email by Friday." },
+    { "speaker": "A", "text": "We could also make a video." },
+    { "speaker": "B", "text": "We need to prepare the report." }
+  ]
+}

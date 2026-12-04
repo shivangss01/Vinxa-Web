@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved audio model check</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/v1/styles.css">
+  <script type="module" src="/assets/v1/model-check.js"></script>
+</head>
+<body>
+  <main class="workspace viewer">
+    <header class="page-header"><h1>Saved audio model check</h1></header>
+    <section class="panel">
+      <form class="actions" id="model-form">
+        <label class="source">Model
+          <select id="model">
+            <option value="hi">Hindi · Shruti</option>
+            <option value="en">English · Zipformer</option>
+            <option value="diarization">Speaker separation</option>
+          </select>
+        </label>
+        <label class="source">Audio file <input id="audio" type="file" accept="audio/*" required></label>
+        <label><input id="paced" type="checkbox"> Feed Hindi audio in real time</label>
+        <button type="submit" class="primary">Run check</button>
+      </form>
+      <p class="empty" id="check-status" role="status"></p>
+      <pre id="model-result" style="white-space: pre-wrap"></pre>
+    </section>
+  </main>
+</body>
+</html>

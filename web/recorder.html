@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>मीटिंग नोट्स</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/v1/styles.css">
+  <script type="module" src="/assets/v1/recorder.js"></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="page-header">
+      <h1 data-text="title">मीटिंग नोट्स</h1>
+      <label class="language" for="language">
+        <span data-text="language">भाषा</span>
+        <select id="language" autocomplete="off">
+          <option value="hi" lang="hi" selected>हिन्दी</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="panel controls" aria-labelledby="recording-title">
+      <div class="section-header">
+        <h2 id="recording-title" data-text="recording">रिकॉर्डिंग</h2>
+        <div class="recording-state">
+          <p id="recording-status" class="status" role="status" data-text="ready">रिकॉर्डिंग के लिए तैयार</p>
+          <time id="elapsed" datetime="PT0S" aria-label="रिकॉर्डिंग का समय" hidden>00:00</time>
+        </div>
+      </div>
+      <p class="reminder" data-text="permission">रिकॉर्डिंग शुरू करने से पहले सभी प्रतिभागियों की अनुमति लें।</p>
+      <div class="actions">
+        <label class="source" for="source">
+          <span data-text="source">ऑडियो स्रोत</span>
+          <select id="source">
+            <option value="microphone" data-text="microphone">माइक्रोफ़ोन</option>
+            <option value="tab" disabled data-text="tab">मीटिंग टैब</option>
+          </select>
+        </label>
+        <button id="start" type="button" class="primary" disabled data-text="start">रिकॉर्डिंग शुरू करें</button>
+        <button id="stop" type="button" disabled data-text="stop">रोकें</button>
+        <button id="retry-model" type="button" hidden data-text="retryModel">मॉडल फिर लोड करें</button>
+      </div>
+      <div id="tab-options" hidden>
+        <label><input type="checkbox" id="include-mic"> <span data-text="includeMic">मेरा माइक्रोफ़ोन भी रिकॉर्ड करें</span></label>
+        <p class="reminder" data-text="tabTip">Chrome टैब चुनें और उसका ऑडियो शेयर करें। माइक्रोफ़ोन जोड़ने पर हेडफ़ोन इस्तेमाल करें।</p>
+      </div>
+      <label class="speaker-option"><input type="checkbox" id="speaker-option" checked> <span data-text="speakerOption">वक्ता पहचानें</span></label>
+    </section>
+
+    <div class="output">
+      <section class="panel" aria-labelledby="transcript-title">
+        <h2 id="transcript-title" data-text="transcript">लाइव ट्रांसक्रिप्ट</h2>
+        <div id="transcript" lang="hi">
+          <p id="transcript-empty" class="empty" data-text="transcriptEmpty">बातचीत का टेक्स्ट यहाँ दिखेगा।</p>
+          <ol id="segments" class="segments"></ol>
+          <p id="partial" class="partial" hidden></p>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="notes-title">
+        <div class="section-header">
+          <h2 id="notes-title" data-text="notes">नोट्स</h2>
+          <button id="copy-link" type="button" disabled data-text="copy">लिंक कॉपी करें</button>
+        </div>
+        <p id="notes-empty" class="empty" data-text="notesEmpty">रिकॉर्डिंग के बाद नोट्स यहाँ दिखेंगे।</p>
+        <div id="generated-notes" class="generated-notes"></div>
+        <div id="sharing" class="sharing" hidden>
+          <p class="empty" data-text="shareWarning">पूरा लिंक रखने वाला कोई भी व्यक्ति नोट्स पढ़ और आगे भेज सकता है। लिंक वापस नहीं लिया जा सकता।</p>
+          <div class="actions">
+            <button id="export-notes" type="button" data-text="exportNotes">Markdown डाउनलोड करें</button>
+            <span id="share-status" role="status"></span>
+          </div>
+          <input id="manual-link" readonly hidden aria-label="नोट्स का लिंक">
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

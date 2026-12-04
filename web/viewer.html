@@ -3,17 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3fa">
   <title>साझा मीटिंग नोट्स</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/assets/v1/styles.css">
   <script type="module" src="/assets/v1/viewer.js"></script>
 </head>
-<body>
-  <main class="workspace viewer">
-    <header class="page-header">
+<body class="viewer-page">
+  <header class="viewer-bar">
+    <a class="brand" href="/" aria-label="Vinxa Web">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="/assets/v1/icons.svg#wave"></use></svg></span>
+      <span class="brand-name">Vinxa <span>Web</span></span>
+    </a>
+  </header>
+  <main class="workspace viewer shared-workspace">
+    <header class="shared-header">
+      <span class="panel-icon"><svg aria-hidden="true"><use href="/assets/v1/icons.svg#notes"></use></svg></span>
       <h1 id="view-title">साझा मीटिंग नोट्स</h1>
+      <span class="view-mode"><svg aria-hidden="true"><use href="/assets/v1/icons.svg#lock"></use></svg><span id="view-mode">केवल पढ़ने के लिए</span></span>
     </header>
-    <section class="panel" aria-labelledby="view-title">
+    <section class="panel shared-panel" aria-labelledby="view-title">
       <p id="view-status" class="empty" role="status">नोट्स देखने के लिए साझा किया गया पूरा लिंक खोलें।</p>
       <div id="shared-notes" class="generated-notes"></div>
     </section>

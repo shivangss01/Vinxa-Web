@@ -5,6 +5,10 @@ import { makeNotesLink } from "./share.js";
 
 const hindi = {
   title: "मीटिंग नोट्स",
+  description: "रिकॉर्ड करें, लाइव ट्रांसक्रिप्ट देखें और मीटिंग नोट्स शेयर करें।",
+  navTranscript: "ट्रांसक्रिप्ट",
+  devicePrivacy: "ऑडियो इसी डिवाइस पर प्रोसेस होता है।",
+  settings: "रिकॉर्डिंग सेटिंग",
   language: "भाषा",
   recording: "रिकॉर्डिंग",
   ready: "रिकॉर्डिंग के लिए तैयार",
@@ -56,6 +60,10 @@ const hindi = {
 
 const english = {
   title: "Meeting notes",
+  description: "Record the conversation, follow the live transcript, and share the notes.",
+  navTranscript: "Transcript",
+  devicePrivacy: "Audio is processed on this device.",
+  settings: "Recording settings",
   language: "Language",
   recording: "Recording",
   ready: "Ready to record",
@@ -109,6 +117,9 @@ const language = document.querySelector("#language");
 const transcript = document.querySelector("#transcript");
 const translatedElements = document.querySelectorAll("[data-text]");
 const status = document.querySelector("#recording-status");
+const recordingPanel = document.querySelector("#recording-panel");
+const captureSurface = document.querySelector(".capture-surface");
+const navigation = document.querySelector(".workspace-nav");
 const startButton = document.querySelector("#start");
 const stopButton = document.querySelector("#stop");
 const source = document.querySelector("#source");
@@ -160,6 +171,7 @@ function updateLanguage() {
   document.documentElement.lang = locale;
   transcript.lang = transcriptSegments.length ? recordingLanguage : locale;
   document.title = strings.title;
+  navigation.setAttribute("aria-label", strings.title);
   for (const element of translatedElements) {
     element.textContent = strings[element.dataset.text];
   }
@@ -171,6 +183,7 @@ function updateLanguage() {
 
 function showCaptureState(nextPhase, message) {
   phase = nextPhase;
+  recordingPanel.dataset.phase = nextPhase;
   const idle = phase === "idle";
   startButton.disabled = !supported || !idle || !modelReady;
   stopButton.disabled = phase !== "recording";
@@ -180,6 +193,15 @@ function showCaptureState(nextPhase, message) {
   speakerOption.disabled = !idle;
   status.dataset.text = message;
   status.textContent = stringsForPage()[message];
+}
+
+function updateNavigation() {
+  const links = [...navigation.querySelectorAll("a")];
+  const current = links.find((link) => link.hash === location.hash) || links[0];
+  for (const link of links) {
+    if (link === current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
 }
 
 function showElapsed({ endSample, sampleRate }) {
@@ -345,6 +367,8 @@ async function beginRecording() {
       (progress) => {
         if (currentAttempt !== attempt || !acceptingAudio) return;
         seenSamples.set(progress.trackId, progress.endSample);
+        const signal = Math.min(1.08, .32 + Math.sqrt(progress.peak));
+        captureSurface.style.setProperty("--signal", signal);
         showElapsed({ endSample: Math.max(...seenSamples.values()), sampleRate: progress.sampleRate });
         showLag();
         if (lagSamples() > QUEUE_LIMIT) {
@@ -369,6 +393,7 @@ async function beginRecording() {
     decodedSamples.clear();
     speechFailed = false;
     acceptingAudio = true;
+    captureSurface.style.removeProperty("--signal");
     recordingLanguage = language.value;
     currentTurns = [];
     transcriptSegments = [];
@@ -436,6 +461,7 @@ exportNotes.addEventListener("click", () => {
 });
 source.querySelector('[value="tab"]').disabled = !supportsMeetingTab();
 source.addEventListener("change", () => { tabOptions.hidden = source.value !== "tab"; });
+window.addEventListener("hashchange", updateNavigation);
 startButton.addEventListener("click", beginRecording);
 stopButton.addEventListener("click", () => void endRecording());
 window.addEventListener("pagehide", () => {
@@ -444,6 +470,7 @@ window.addEventListener("pagehide", () => {
   else if (phase === "starting") showCaptureState("idle", "ready");
 });
 updateLanguage();
+updateNavigation();
 showCaptureState("idle", supported ? "modelLoading" : "unsupported");
 if (supported && navigator.serviceWorker && !navigator.serviceWorker.controller) {
   try {

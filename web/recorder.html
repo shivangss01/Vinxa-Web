@@ -3,34 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191631">
   <title>मीटिंग नोट्स</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/assets/v1/styles.css">
   <script type="module" src="/assets/v1/recorder.js"></script>
 </head>
-<body>
-  <main class="workspace">
+<body class="recorder-page" id="top">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="Vinxa Web">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="/assets/v1/icons.svg#wave"></use></svg></span>
+        <span class="brand-name">Vinxa <span>Web</span></span>
+      </a>
+      <nav class="workspace-nav" aria-label="मीटिंग नोट्स">
+        <a href="#recording-panel" aria-current="location">
+          <svg aria-hidden="true"><use href="/assets/v1/icons.svg#mic"></use></svg><span data-text="recording">रिकॉर्डिंग</span>
+        </a>
+        <a href="#transcript-panel">
+          <svg aria-hidden="true"><use href="/assets/v1/icons.svg#transcript"></use></svg><span data-text="navTranscript">ट्रांसक्रिप्ट</span>
+        </a>
+        <a href="#notes-panel">
+          <svg aria-hidden="true"><use href="/assets/v1/icons.svg#notes"></use></svg><span data-text="notes">नोट्स</span>
+        </a>
+      </nav>
+      <p class="device-privacy">
+        <svg aria-hidden="true"><use href="/assets/v1/icons.svg#lock"></use></svg>
+        <span data-text="devicePrivacy">ऑडियो इसी डिवाइस पर प्रोसेस होता है।</span>
+      </p>
+    </aside>
+  <main class="workspace recorder-workspace">
     <header class="page-header">
-      <h1 data-text="title">मीटिंग नोट्स</h1>
+      <div>
+        <h1 data-text="title">मीटिंग नोट्स</h1>
+        <p class="page-description" data-text="description">रिकॉर्ड करें, लाइव ट्रांसक्रिप्ट देखें और मीटिंग नोट्स शेयर करें।</p>
+      </div>
       <label class="language" for="language">
-        <span data-text="language">भाषा</span>
-        <select id="language" autocomplete="off">
-          <option value="hi" lang="hi" selected>हिन्दी</option>
-          <option value="en" lang="en">English</option>
-        </select>
+        <span class="visually-hidden" data-text="language">भाषा</span>
+        <span class="language-field">
+          <svg aria-hidden="true"><use href="/assets/v1/icons.svg#globe"></use></svg>
+          <select id="language" autocomplete="off">
+            <option value="hi" lang="hi" selected>हिन्दी</option>
+            <option value="en" lang="en">English</option>
+          </select>
+        </span>
       </label>
     </header>
 
-    <section class="panel controls" aria-labelledby="recording-title">
-      <div class="section-header">
-        <h2 id="recording-title" data-text="recording">रिकॉर्डिंग</h2>
-        <div class="recording-state">
+    <section id="recording-panel" class="panel controls" aria-labelledby="recording-title">
+      <div class="capture-surface">
+        <div class="section-header capture-heading">
+          <h2 id="recording-title" data-text="recording">रिकॉर्डिंग</h2>
           <p id="recording-status" class="status" role="status" data-text="ready">रिकॉर्डिंग के लिए तैयार</p>
+        </div>
+        <div class="capture-clock">
+          <span class="idle-elapsed" aria-hidden="true">00:00</span>
           <time id="elapsed" datetime="PT0S" aria-label="रिकॉर्डिंग का समय" hidden>00:00</time>
         </div>
+        <div class="waveform" aria-hidden="true">
+          <i style="--height:25%"></i><i style="--height:43%"></i><i style="--height:31%"></i><i style="--height:59%"></i>
+          <i style="--height:72%"></i><i style="--height:46%"></i><i style="--height:64%"></i><i style="--height:87%"></i>
+          <i style="--height:95%"></i><i style="--height:71%"></i><i style="--height:58%"></i><i style="--height:80%"></i>
+          <i style="--height:100%"></i><i style="--height:79%"></i><i style="--height:54%"></i><i style="--height:68%"></i>
+          <i style="--height:89%"></i><i style="--height:63%"></i><i style="--height:46%"></i><i style="--height:73%"></i>
+          <i style="--height:56%"></i><i style="--height:32%"></i><i style="--height:45%"></i><i style="--height:25%"></i>
+        </div>
+        <div class="actions capture-actions">
+          <button id="start" type="button" class="primary" disabled>
+            <svg aria-hidden="true"><use href="/assets/v1/icons.svg#mic"></use></svg><span data-text="start">रिकॉर्डिंग शुरू करें</span>
+          </button>
+          <button id="stop" type="button" disabled>
+            <svg aria-hidden="true"><use href="/assets/v1/icons.svg#stop"></use></svg><span data-text="stop">रोकें</span>
+          </button>
+          <button id="retry-model" type="button" hidden data-text="retryModel">मॉडल फिर लोड करें</button>
+        </div>
       </div>
-      <p class="reminder" data-text="permission">रिकॉर्डिंग शुरू करने से पहले सभी प्रतिभागियों की अनुमति लें।</p>
-      <div class="actions">
+      <div class="capture-settings">
+        <h3 data-text="settings">रिकॉर्डिंग सेटिंग</h3>
         <label class="source" for="source">
           <span data-text="source">ऑडियो स्रोत</span>
           <select id="source">
@@ -38,30 +87,41 @@
             <option value="tab" disabled data-text="tab">मीटिंग टैब</option>
           </select>
         </label>
-        <button id="start" type="button" class="primary" disabled data-text="start">रिकॉर्डिंग शुरू करें</button>
-        <button id="stop" type="button" disabled data-text="stop">रोकें</button>
-        <button id="retry-model" type="button" hidden data-text="retryModel">मॉडल फिर लोड करें</button>
+        <label class="switch-label">
+          <input type="checkbox" id="speaker-option" checked><span class="switch-track" aria-hidden="true"></span>
+          <span data-text="speakerOption">वक्ता पहचानें</span>
+        </label>
+        <div id="tab-options" hidden>
+          <label class="switch-label">
+            <input type="checkbox" id="include-mic"><span class="switch-track" aria-hidden="true"></span>
+            <span data-text="includeMic">मेरा माइक्रोफ़ोन भी रिकॉर्ड करें</span>
+          </label>
+          <p class="reminder" data-text="tabTip">Chrome टैब चुनें और उसका ऑडियो शेयर करें। माइक्रोफ़ोन जोड़ने पर हेडफ़ोन इस्तेमाल करें।</p>
+        </div>
+        <p class="consent">
+          <svg aria-hidden="true"><use href="/assets/v1/icons.svg#shield"></use></svg>
+          <span data-text="permission">रिकॉर्डिंग शुरू करने से पहले सभी प्रतिभागियों की अनुमति लें।</span>
+        </p>
       </div>
-      <div id="tab-options" hidden>
-        <label><input type="checkbox" id="include-mic"> <span data-text="includeMic">मेरा माइक्रोफ़ोन भी रिकॉर्ड करें</span></label>
-        <p class="reminder" data-text="tabTip">Chrome टैब चुनें और उसका ऑडियो शेयर करें। माइक्रोफ़ोन जोड़ने पर हेडफ़ोन इस्तेमाल करें।</p>
-      </div>
-      <label class="speaker-option"><input type="checkbox" id="speaker-option" checked> <span data-text="speakerOption">वक्ता पहचानें</span></label>
     </section>
 
     <div class="output">
-      <section class="panel" aria-labelledby="transcript-title">
-        <h2 id="transcript-title" data-text="transcript">लाइव ट्रांसक्रिप्ट</h2>
+      <section id="transcript-panel" class="panel output-panel transcript-panel" aria-labelledby="transcript-title">
+        <div class="section-header output-header">
+          <h2 id="transcript-title"><span class="panel-icon"><svg aria-hidden="true"><use href="/assets/v1/icons.svg#transcript"></use></svg></span><span data-text="transcript">लाइव ट्रांसक्रिप्ट</span></h2>
+        </div>
         <div id="transcript" lang="hi">
           <p id="transcript-empty" class="empty" data-text="transcriptEmpty">बातचीत का टेक्स्ट यहाँ दिखेगा।</p>
           <ol id="segments" class="segments"></ol>
           <p id="partial" class="partial" hidden></p>
         </div>
       </section>
-      <section class="panel" aria-labelledby="notes-title">
-        <div class="section-header">
-          <h2 id="notes-title" data-text="notes">नोट्स</h2>
-          <button id="copy-link" type="button" disabled data-text="copy">लिंक कॉपी करें</button>
+      <section id="notes-panel" class="panel output-panel notes-panel" aria-labelledby="notes-title">
+        <div class="section-header output-header">
+          <h2 id="notes-title"><span class="panel-icon"><svg aria-hidden="true"><use href="/assets/v1/icons.svg#notes"></use></svg></span><span data-text="notes">नोट्स</span></h2>
+          <button id="copy-link" type="button" disabled>
+            <svg aria-hidden="true"><use href="/assets/v1/icons.svg#link"></use></svg><span data-text="copy">लिंक कॉपी करें</span>
+          </button>
         </div>
         <p id="notes-empty" class="empty" data-text="notesEmpty">रिकॉर्डिंग के बाद नोट्स यहाँ दिखेंगे।</p>
         <div id="generated-notes" class="generated-notes"></div>
@@ -76,5 +136,6 @@
       </section>
     </div>
   </main>
+  </div>
 </body>
 </html>

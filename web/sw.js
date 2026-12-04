@@ -2,7 +2,7 @@ const CACHE = "vinxa-v1";
 const ASSETS = "/assets/v1/";
 const SHELL = [
   "/", "/view",
-  ...["styles.css", "recorder.js", "viewer.js", "microphone.js", "pcm-worker.js", "pcm-worklet.js",
+  ...["styles.css", "icons.svg", "recorder.js", "viewer.js", "microphone.js", "pcm-worker.js", "pcm-worklet.js",
     "live-worker.js", "recognizers.js", "speaker-worker.js", "speakers.js", "notes.js", "share.js"]
     .map((file) => ASSETS + file),
 ];
